@@ -145,12 +145,14 @@ app_license = "mit"
 # ---------------
 # Hook on document methods and events
 
-doctype_js = {"Sales Invoice": "public/js/sales_invoice.js"}
-
 doc_events = {
 	"Sales Invoice": {
-		"before_cancel": "trikaya.customizations.carriage_journal_entry.check_carriage_je"
-	}
+		"on_submit": "trikaya.customizations.carriage_journal_entry.create_carriage_je_on_submit",
+		"before_cancel": "trikaya.customizations.carriage_journal_entry.cancel_carriage_je",
+	},
+	"Journal Entry": {
+		"on_cancel": "trikaya.customizations.carriage_journal_entry.unlink_carriage_je"
+	},
 }
 
 # doc_events = {
